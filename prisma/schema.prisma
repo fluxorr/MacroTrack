@@ -1,0 +1,39 @@
+generator client {
+  provider        = "prisma-client-js"
+  previewFeatures = ["driverAdapters"]
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model LogEntry {
+  id            String       @id @default(cuid())
+  date          DateTime
+  totalCalories Float
+  totalProtein  Float
+  totalCarbs    Float
+  totalFat      Float
+  ingredients   Ingredient[]
+  createdAt     DateTime     @default(now())
+}
+
+model Ingredient {
+  id         String   @id @default(cuid())
+  logEntryId String
+  name       String
+  quantity_g Float
+  calories   Float
+  protein_g  Float
+  carbs_g    Float
+  fat_g      Float
+  logEntry   LogEntry @relation(fields: [logEntryId], references: [id], onDelete: Cascade)
+}
+
+model FavoriteMeal {
+  id            String   @id @default(cuid())
+  name          String
+  jsonPayload   String   // Stores the exact JSON payload needed to recreate the meal
+  calories      Float
+  createdAt     DateTime @default(now())
+}
