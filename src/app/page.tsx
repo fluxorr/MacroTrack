@@ -33,10 +33,10 @@ export default async function Page(props: { searchParams: Promise<{ date?: strin
     }),
   ]);
 
-  const totalCalories = logs.reduce((sum, log) => sum + log.totalCalories, 0);
-  const totalProtein = logs.reduce((sum, log) => sum + log.totalProtein, 0);
-  const totalCarbs = logs.reduce((sum, log) => sum + log.totalCarbs, 0);
-  const totalFat = logs.reduce((sum, log) => sum + log.totalFat, 0);
+  const totalCalories = logs.reduce((sum: number, log) => sum + log.totalCalories, 0);
+  const totalProtein = logs.reduce((sum: number, log) => sum + log.totalProtein, 0);
+  const totalCarbs = logs.reduce((sum: number, log) => sum + log.totalCarbs, 0);
+  const totalFat = logs.reduce((sum: number, log) => sum + log.totalFat, 0);
 
   return (
     <DashboardClient
