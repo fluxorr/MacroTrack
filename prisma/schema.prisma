@@ -37,3 +37,16 @@ model FavoriteMeal {
   calories      Float
   createdAt     DateTime @default(now())
 }
+
+model WorkoutLog {
+  id              String   @id @default(cuid())
+  date            DateTime
+  name            String
+  type            String
+  duration_min    Int
+  distance_km     Float?
+  steps           Int?
+  intensity       String?
+  calories_burned Int
+  createdAt       DateTime @default(now())
+}

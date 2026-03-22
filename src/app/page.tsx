@@ -20,31 +20,23 @@ export default async function Page(props: { searchParams: Promise<{ date?: strin
   const endOfDay = new Date(currentDate);
   endOfDay.setHours(23, 59, 59, 999);
 
-  const logs = await prisma.logEntry.findMany({
-    where: {
-      date: {
-        gte: startOfDay,
-        lt: endOfDay,
-      },
-    },
-    include: {
-      ingredients: true,
-    },
-    orderBy: {
-      createdAt: "desc",
-    },
-  });
+  const [logs, favoriteMeals, workouts] = await Promise.all([
+    prisma.logEntry.findMany({
+      where: { date: { gte: startOfDay, lt: endOfDay } },
+      include: { ingredients: true },
+      orderBy: { createdAt: "desc" },
+    }),
+    prisma.favoriteMeal.findMany({ orderBy: { createdAt: "desc" } }),
+    prisma.workoutLog.findMany({
+      where: { date: { gte: startOfDay, lt: endOfDay } },
+      orderBy: { createdAt: "desc" },
+    }),
+  ]);
 
   const totalCalories = logs.reduce((sum, log) => sum + log.totalCalories, 0);
-  const totalProtein = logs.reduce((sum, log) => sum + log.totalProtein, 0);
-  const totalCarbs = logs.reduce((sum, log) => sum + log.totalCarbs, 0);
-  const totalFat = logs.reduce((sum, log) => sum + log.totalFat, 0);
-
-  const favoriteMeals = await prisma.favoriteMeal.findMany({
-    orderBy: {
-      createdAt: "desc",
-    },
-  });
+  const totalProtein  = logs.reduce((sum, log) => sum + log.totalProtein, 0);
+  const totalCarbs    = logs.reduce((sum, log) => sum + log.totalCarbs, 0);
+  const totalFat      = logs.reduce((sum, log) => sum + log.totalFat, 0);
 
   return (
     <DashboardClient
@@ -56,6 +48,8 @@ export default async function Page(props: { searchParams: Promise<{ date?: strin
       totalCarbs={totalCarbs}
       totalFat={totalFat}
       favoriteMeals={favoriteMeals}
+      workouts={workouts}
     />
   );
 }
+

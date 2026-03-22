@@ -6,10 +6,10 @@ import { revalidatePath } from "next/cache";
 export async function addLogEntry(inputJson: string, dateStr: string) {
   try {
     const data = JSON.parse(inputJson);
-    
+
     // Parse the data format from the prompt
     // { "ingredients": [...], "total": { ... } }
-    
+
     // Date parsing - use given date string or now
     const logDate = dateStr ? new Date(dateStr) : new Date();
 
@@ -124,6 +124,44 @@ export async function deleteFavoriteMeal(id: string) {
     return { success: true };
   } catch (error: any) {
     console.error("Failed to delete favorite meal:", error);
+    return { success: false, error: error.message };
+  }
+}
+
+export async function addWorkoutLog(inputJson: string, dateStr: string) {
+  try {
+    const data = JSON.parse(inputJson);
+    const activity = data.activity ?? data;
+    const logDate = dateStr ? new Date(dateStr) : new Date();
+
+    const workout = await prisma.workoutLog.create({
+      data: {
+        date: logDate,
+        name: activity.name,
+        type: activity.type,
+        duration_min: Number(activity.duration_min),
+        distance_km: activity.distance_km != null ? Number(activity.distance_km) : null,
+        steps: activity.steps != null ? Number(activity.steps) : null,
+        intensity: activity.intensity ?? null,
+        calories_burned: Number(activity.calories_burned),
+      },
+    });
+
+    revalidatePath("/");
+    return { success: true, workout };
+  } catch (error: any) {
+    console.error("Failed to parse or save workout:", error);
+    return { success: false, error: error.message };
+  }
+}
+
+export async function deleteWorkoutLog(id: string) {
+  try {
+    await prisma.workoutLog.delete({ where: { id } });
+    revalidatePath("/");
+    return { success: true };
+  } catch (error: any) {
+    console.error("Failed to delete workout:", error);
     return { success: false, error: error.message };
   }
 }
