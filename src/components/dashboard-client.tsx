@@ -5,8 +5,9 @@ import { format, subDays, addDays } from "date-fns";
 import Link from "next/link";
 import {
   ChevronLeft, ChevronRight, Activity, Flame, Plus, Trash2, Copy,
-  History, ClipboardCheck, Star, X, Dumbbell, Timer, Zap, Footprints,
-  MapPin, TrendingUp, ChevronDown, ChevronUp,
+  ClipboardCheck, Star, X, Dumbbell, Timer, Zap, Footprints,
+  MapPin, TrendingUp,
+  MessageCircleDashed,
 } from "lucide-react";
 import { toast } from "sonner";
 import CountUp from "react-countup";
@@ -23,9 +24,9 @@ import { Label } from "@/components/ui/label";
 
 // ─── type badge colours ──────────────────────────────────────────────────────
 const TYPE_STYLES: Record<string, { bg: string; text: string; icon: React.ReactNode }> = {
-  cardio:   { bg: "bg-red-500/15",    text: "text-red-400",    icon: <Flame   size={12} /> },
-  strength: { bg: "bg-blue-500/15",   text: "text-blue-400",   icon: <Dumbbell size={12} /> },
-  other:    { bg: "bg-purple-500/15", text: "text-purple-400", icon: <Activity size={12} /> },
+  cardio: { bg: "bg-red-500/15", text: "text-red-400", icon: <Flame size={12} /> },
+  strength: { bg: "bg-blue-500/15", text: "text-blue-400", icon: <Dumbbell size={12} /> },
+  other: { bg: "bg-purple-500/15", text: "text-purple-400", icon: <Activity size={12} /> },
 };
 
 const WORKOUT_PLACEHOLDER = `{
@@ -159,16 +160,22 @@ export function DashboardClient({
   }
 
   const totalCaloriesBurned = workouts.reduce((s, w) => s + w.calories_burned, 0);
-  const totalWorkoutMin     = workouts.reduce((s, w) => s + w.duration_min, 0);
+  const totalWorkoutMin = workouts.reduce((s, w) => s + w.duration_min, 0);
 
   return (
     <div className="max-w-4xl mx-auto p-4 md:px-8 md:py-10 space-y-6 sm:space-y-8 animate-in fade-in slide-in-from-bottom-6 duration-700 pb-24">
 
       {/* ── Header / Date Navigation ─────────────────────────────────────────── */}
       <header className="flex flex-col sm:flex-row gap-4 items-center justify-between pb-4 border-b border-border/50">
-        <h1 className="text-3xl font-bold tracking-tight bg-gradient-to-r from-foreground to-muted-foreground bg-clip-text text-transparent">
+        <h1 className="text-3xl font-bold tracking-tight bg-linear-to-r from-foreground to-foreground/90 bg-clip-text text-transparent">
           MacroTrack
         </h1>
+        <Link href="https://chatgpt.com/g/g-69bfe6e7f8fc81919cdcd8f8f0095b45-macrotrack/c/69c00129-20a4-8320-9ecf-2a1d6e4e0e27" target="_blank" rel="noopener noreferrer">
+          <Button variant="ghost" size="sm" className="text-xs md:text-sm hover:underline hover:underline-offset-4 cursor-pointer" >
+            <MessageCircleDashed className="w-4 h-4 mr-2 " />
+            MacroGPT
+          </Button>
+        </Link>
         <div className="flex w-full sm:w-auto items-center justify-between space-x-2 bg-secondary p-1 rounded-full border border-border shadow-sm">
           <Link href={`/?date=${prevDate}`}>
             <Button variant="ghost" size="icon" className="rounded-full h-8 w-8 hover:bg-accent text-accent-foreground shrink-0">
@@ -189,10 +196,10 @@ export function DashboardClient({
       {/* ── Nutrition Summary Cards ──────────────────────────────────────────── */}
       <div className="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-4">
         {[
-          { label: "Calories",  value: totalCalories, unit: "kcal", icon: <Flame    className="w-4 h-4 md:w-5 md:h-5 text-red-500" />     },
-          { label: "Protein",   value: totalProtein,  unit: "g",    icon: <Activity className="w-4 h-4 md:w-5 md:h-5 text-blue-500" />    },
-          { label: "Carbs",     value: totalCarbs,    unit: "g",    icon: <Activity className="w-4 h-4 md:w-5 md:h-5 text-emerald-500" /> },
-          { label: "Fat",       value: totalFat,      unit: "g",    icon: <Activity className="w-4 h-4 md:w-5 md:h-5 text-amber-500" />   },
+          { label: "Calories", value: totalCalories, unit: "kcal", icon: <Flame className="w-4 h-4 md:w-5 md:h-5 text-red-500" /> },
+          { label: "Protein", value: totalProtein, unit: "g", icon: <Activity className="w-4 h-4 md:w-5 md:h-5 text-blue-500" /> },
+          { label: "Carbs", value: totalCarbs, unit: "g", icon: <Activity className="w-4 h-4 md:w-5 md:h-5 text-emerald-500" /> },
+          { label: "Fat", value: totalFat, unit: "g", icon: <Activity className="w-4 h-4 md:w-5 md:h-5 text-amber-500" /> },
         ].map((stat) => (
           <Card key={stat.label} className="bg-card border-border shadow-sm hover:border-primary/20 transition-all hover:scale-[1.02]">
             <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-1 md:pb-2 p-3 md:p-4">
@@ -327,9 +334,9 @@ export function DashboardClient({
 
         <div className="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-4 mb-6">
           {[
-            { label: "Burned",    value: totalCaloriesBurned, unit: "kcal", icon: <Flame   className="w-4 h-4 text-orange-500" /> },
-            { label: "Duration",  value: totalWorkoutMin,     unit: "min",  icon: <Timer   className="w-4 h-4 text-blue-400" />   },
-            { label: "Sessions",  value: workouts.length,     unit: "",     icon: <Zap     className="w-4 h-4 text-purple-400" /> },
+            { label: "Burned", value: totalCaloriesBurned, unit: "kcal", icon: <Flame className="w-4 h-4 text-orange-500" /> },
+            { label: "Duration", value: totalWorkoutMin, unit: "min", icon: <Timer className="w-4 h-4 text-blue-400" /> },
+            { label: "Sessions", value: workouts.length, unit: "", icon: <Zap className="w-4 h-4 text-purple-400" /> },
             {
               label: "Steps",
               value: workouts.reduce((s, w) => s + (w.steps ?? 0), 0),

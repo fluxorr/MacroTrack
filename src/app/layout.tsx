@@ -25,7 +25,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" suppressHydrationWarning className="dark">
-      <body className={`${geistSans.variable} ${geistMono.variable} antialiased min-h-[100dvh] font-sans bg-background text-foreground`}>
+      <body className={`${geistSans.variable} ${geistMono.variable} antialiased min-h-dvh font-sans bg-background text-foreground selection:bg-white selection:text-black`}>
         {children}
         <Toaster theme="dark" position="bottom-center" />
       </body>
